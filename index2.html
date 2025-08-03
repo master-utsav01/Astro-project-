@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yogis - Your Cosmic Journey</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="cosmic-logo">
+        <i class="fas fa-star"></i>
+        <div class="pulse-dot"></div>
+      </div>
+      <h2>Loading your cosmic journey...</h2>
+    </div>
+  </div>
+
+  <!-- Authentication Pages -->
+  <div id="auth-container" class="auth-container">
+    <!-- Login Page -->
+    <div id="login-page" class="auth-page active">
+      <div class="cosmic-background">
+        <i class="fas fa-star cosmic-star star-1"></i>
+        <i class="fas fa-moon cosmic-star star-2"></i>
+        <i class="fas fa-sun cosmic-star star-3"></i>
+        <i class="fas fa-star cosmic-star star-4"></i>
+        <div class="cosmic-dot dot-1"></div>
+        <div class="cosmic-dot dot-2"></div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="logo-container">
+            <div class="logo">
+              <i class="fas fa-star"></i>
+              <div class="logo-pulse"></div>
+            </div>
+          </div>
+          <h1>Welcome to Yogis</h1>
+          <p>Enter your cosmic journey with divine wisdom</p>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="password-input">
+              <input type="password" id="login-password" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+            </div>
+          </div>
+          <button type="submit" class="cosmic-button">Enter Your Cosmic Portal</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>New to cosmic wisdom? <a href="#" id="show-signup">Begin your journey</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signup-page" class="auth-page">
+      <div class="cosmic-background">
+        <i class="fas fa-star cosmic-star star-1"></i>
+        <i class="fas fa-moon cosmic-star star-2"></i>
+        <i class="fas fa-sun cosmic-star star-3"></i>
+        <i class="fas fa-star cosmic-star star-4"></i>
+        <div class="cosmic-dot dot-1"></div>
+        <div class="cosmic-dot dot-2"></div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <div class="logo-container">
+            <div class="logo">
+              <i class="fas fa-star"></i>
+              <div class="logo-pulse"></div>
+            </div>
+          </div>
+          <h1>Join Yogis</h1>
+          <p>Begin your cosmic journey with divine guidance</p>
+        </div>
+
+        <form id="signup-form" class="auth-form">
+          <div class="form-group">
+            <label for="signup-role">Join as</label>
+            <div class="role-selection">
+              <div class="role-option" data-role="user">
+                <input type="radio" id="role-user" name="role" value="user" checked>
+                <label for="role-user" class="role-label">
+                                    <div class="role-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="role-info">
+                                        <h4>User</h4>
+                                        <p>Seek cosmic guidance and astrology services</p>
+                                    </div>
+                                </label>
+              </div>
+              <div class="role-option" data-role="yogi">
+                <input type="radio" id="role-yogi" name="role" value="yogi">
+                <label for="role-yogi" class="role-label">
+                                    <div class="role-icon">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="role-info">
+                                        <h4>Yogi</h4>
+                                        <p>Provide astrology services and cosmic wisdom</p>
+                                    </div>
+                                </label>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input type="text" id="signup-name" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input type="email" id="signup-email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="password-input">
+              <input type="password" id="signup-password" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <div class="password-input">
+              <input type="password" id="signup-confirm" placeholder="Confirm your password" required>
+              <button type="button" class="password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+            </div>
+          </div>
+
+          <!-- Yogi-specific fields (hidden by default) -->
+          <div id="yogi-fields" class="yogi-fields" style="display: none;">
+            <div class="form-group">
+              <label for="yogi-specialty">Specialty</label>
+              <select id="yogi-specialty" name="specialty">
+                                <option value="">Select your specialty</option>
+                                <option value="vedic-astrology">Vedic Astrology</option>
+                                <option value="kundli-matching">Kundli Matching</option>
+                                <option value="career-guidance">Career Guidance</option>
+                                <option value="relationship-counseling">Relationship Counseling</option>
+                                <option value="spiritual-healing">Spiritual Healing</option>
+                                <option value="numerology">Numerology</option>
+                                <option value="palmistry">Palmistry</option>
+                                <option value="tarot-reading">Tarot Reading</option>
+                            </select>
+            </div>
+            <div class="form-group">
+              <label for="yogi-experience">Years of Experience</label>
+              <select id="yogi-experience" name="experience">
+                                <option value="">Select experience</option>
+                                <option value="1-3">1-3 years</option>
+                                <option value="4-7">4-7 years</option>
+                                <option value="8-12">8-12 years</option>
+                                <option value="13-20">13-20 years</option>
+                                <option value="20+">20+ years</option>
+                            </select>
+            </div>
+            <div class="form-group">
+              <label for="yogi-languages">Languages Spoken</label>
+              <input type="text" id="yogi-languages" placeholder="e.g., English, Hindi, Sanskrit" name="languages">
+            </div>
+            <div class="form-group">
+              <label for="yogi-rate">Consultation Rate (per hour)</label>
+              <input type="number" id="yogi-rate" placeholder="Enter hourly rate in USD" name="rate" min="10" max="500">
+            </div>
+            <div class="form-group">
+              <label for="yogi-bio">Bio/Description</label>
+              <textarea id="yogi-bio" placeholder="Tell users about your expertise and approach..." name="bio" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="yogi-credentials">Certifications/Credentials (Optional)</label>
+              <input type="text" id="yogi-credentials" placeholder="e.g., Certified Vedic Astrologer, KP Astrology" name="credentials">
+            </div>
+          </div>
+
+          <button type="submit" class="cosmic-button">Begin Your Cosmic Journey</button>
+        </form>
+
+        <div class="auth-footer">
+          <p>Already have cosmic wisdom? <a href="#" id="show-login">Enter your portal</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="main-app" class="main-app">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand" onclick="goToHome()" style="cursor: pointer;">
+          <div class="nav-logo">
+            <i class="fas fa-star"></i>
+            <div class="nav-logo-pulse"></div>
+          </div>
+          <span class="brand-name">Yogis</span>
+        </div>
+
+        <div class="nav-menu" id="nav-menu">
+          <a href="#" class="nav-link" data-tab="ai-kundli">
+            <i class="fas fa-brain"></i>
+            AI Kundli
+          </a>
+          <a href="#" class="nav-link" data-tab="horoscope">
+            <i class="fas fa-star"></i>
+            Horoscope
+          </a>
+          <a href="#" class="nav-link" data-tab="panchang">
+            <i class="fas fa-calendar"></i>
+            Panchang
+          </a>
+          <a href="#" class="nav-link active" data-tab="dashboard">
+            <i class="fas fa-book"></i>
+            Yogis
+          </a>
+          <a href="#" class="nav-link" data-tab="chat">
+            <i class="fas fa-comment"></i>
+            Chat with Yogi
+          </a>
+          <a href="#" class="nav-link" data-tab="developers">
+            <i class="fas fa-code"></i>
+            Developers
+          </a>
+        </div>
+
+        <div class="nav-actions">
+          <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+          <button class="mobile-menu-btn" id="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- User Dashboard Content -->
+    <div id="user-dashboard-content" class="page-content dashboard-content">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-background">
+          <i class="fas fa-star hero-star star-1"></i>
+          <i class="fas fa-star hero-star star-2"></i>
+          <i class="fas fa-star hero-star star-3"></i>
+          <i class="fas fa-star hero-star star-4"></i>
+        </div>
+        <div class="hero-content">
+          <h1>Welcome to Your Cosmic Journey</h1>
+          <p>Discover the mysteries of the universe through ancient wisdom and divine guidance</p>
+        </div>
+      </section>
+
+      <!-- Main Features Tabs -->
+      <section class="features-section">
+        <div class="tabs-container">
+          <div class="tabs-list">
+            <button class="tab-button active" data-tab="kundli-tab">Know Your Kundli</button>
+            <button class="tab-button" data-tab="matching-tab">Match Kundli</button>
+            <button class="tab-button" data-tab="yogis-tab">Our Yogis</button>
+            <button class="tab-button" data-tab="appointment-tab">Book Appointment</button>
+          </div>
+
+          <!-- Kundli Tab -->
+          <div id="kundli-tab" class="tab-content active">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-star"></i> Know Your Kundli</h2>
+                <p>Discover your cosmic blueprint through detailed astrological analysis</p>
+              </div>
+              <form id="kundli-form" class="feature-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+                  </div>
+                  <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Date of Birth</label>
+                    <input type="date" name="date" required>
+                  </div>
+                  <div class="form-group">
+                    <label><i class="fas fa-clock"></i> Time of Birth</label>
+                    <input type="time" name="time" required>
+                  </div>
+                  <div class="form-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Place of Birth</label>
+                    <input type="text" name="place" placeholder="City, State, Country" required>
+                  </div>
+                </div>
+                <button type="submit" class="cosmic-button full-width">Generate My Kundli</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Matching Tab -->
+          <div id="matching-tab" class="tab-content">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-heart"></i> Match Kundli with Partner</h2>
+                <p>Analyze compatibility between two individuals for harmonious relationships</p>
+              </div>
+              <form id="matching-form" class="feature-form">
+                <div class="partner-section">
+                  <h3>Male Details</h3>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Full Name</label>
+                      <input type="text" name="male-name" placeholder="Male's full name" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Date of Birth</label>
+                      <input type="date" name="male-date" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Time of Birth</label>
+                      <input type="time" name="male-time" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Place of Birth</label>
+                      <input type="text" name="male-place" placeholder="City, State, Country" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="partner-section">
+                  <h3>Female Details</h3>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label>Full Name</label>
+                      <input type="text" name="female-name" placeholder="Female's full name" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Date of Birth</label>
+                      <input type="date" name="female-date" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Time of Birth</label>
+                      <input type="time" name="female-time" required>
+                    </div>
+                    <div class="form-group">
+                      <label>Place of Birth</label>
+                      <input type="text" name="female-place" placeholder="City, State, Country" required>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="submit" class="cosmic-button full-width">Analyze Compatibility</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Yogis Tab -->
+          <div id="yogis-tab" class="tab-content">
+            <div class="yogis-header">
+              <h2>Meet Our Divine Guides</h2>
+              <p>Connect with experienced yogis for personalized spiritual guidance</p>
+            </div>
+            <div class="yogis-grid">
+              <div class="yogi-card">
+                <div class="yogi-avatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <h3>Guru Ananda</h3>
+                <p class="yogi-specialty">Vedic Astrology</p>
+                <p class="yogi-experience">15+ years</p>
+                <div class="yogi-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <span>4.9</span>
+                </div>
+                <p class="yogi-description">Master of Vedic astrology with deep knowledge of planetary influences and
+                  remedies.</p>
+                <button class="cosmic-button">Connect with Guru</button>
+              </div>
+
+              <div class="yogi-card">
+                <div class="yogi-avatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <h3>Pandit Sharma</h3>
+                <p class="yogi-specialty">Kundli Matching</p>
+                <p class="yogi-experience">20+ years</p>
+                <div class="yogi-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <span>4.8</span>
+                </div>
+                <p class="yogi-description">Expert in compatibility analysis and marriage astrology with thousands of
+                  successful matches.</p>
+                <button class="cosmic-button">Connect with Pandit</button>
+              </div>
+
+              <div class="yogi-card">
+                <div class="yogi-avatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <h3>Yogi Priya</h3>
+                <p class="yogi-specialty">Career Guidance</p>
+                <p class="yogi-experience">12+ years</p>
+                <div class="yogi-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <span>4.9</span>
+                </div>
+                <p class="yogi-description">Specialized in career and business astrology with focus on timing and
+                  decision making.</p>
+                <button class="cosmic-button">Connect with Yogi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appointment Tab -->
+          <div id="appointment-tab" class="tab-content">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-calendar"></i> Book Your Appointment</h2>
+                <p>Schedule a personal consultation with our experienced yogis</p>
+              </div>
+              <form id="appointment-form" class="feature-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Your full name" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" placeholder="your.email@example.com" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone" placeholder="+1 (555) 123-4567" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Select Yogi</label>
+                    <select name="yogi" required>
+                                            <option value="">Choose a yogi</option>
+                                            <option value="guru-ananda">Guru Ananda - Vedic Astrology</option>
+                                            <option value="pandit-sharma">Pandit Sharma - Kundli Matching</option>
+                                            <option value="yogi-priya">Yogi Priya - Career Guidance</option>
+                                        </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Preferred Date</label>
+                    <input type="date" name="date" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Preferred Time</label>
+                    <input type="time" name="time" required>
+                  </div>
+                </div>
+                <div class="form-group full-width">
+                  <label>Message (Optional)</label>
+                  <textarea name="message" placeholder="Any specific questions or areas of focus..." rows="4"></textarea>
+                </div>
+                <button type="submit" class="cosmic-button full-width">Book Appointment</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="contact-section">
+        <div class="contact-container">
+          <h2>Contact Us</h2>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <i class="fas fa-phone"></i>
+              <h3>Call Us</h3>
+              <p>+1 (555) 123-YOGI</p>
+              <p>Available 24/7</p>
+            </div>
+            <div class="contact-card">
+              <i class="fas fa-envelope"></i>
+              <h3>Email Us</h3>
+              <p>support@yogis.com</p>
+              <p>Response within 2 hours</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p>© 2024 Yogis. All rights reserved. | Guiding souls through cosmic wisdom and divine knowledge.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Yogi Dashboard Content -->
+    <div id="yogi-dashboard-content" class="page-content dashboard-content">
+      <!-- Yogi Hero Section -->
+      <section class="hero-section yogi-hero">
+        <div class="hero-background">
+          <i class="fas fa-star hero-star star-1"></i>
+          <i class="fas fa-star hero-star star-2"></i>
+          <i class="fas fa-star hero-star star-3"></i>
+          <i class="fas fa-star hero-star star-4"></i>
+        </div>
+        <div class="hero-content">
+          <h1>Welcome to Your Yogi Portal</h1>
+          <p>Manage your consultations, connect with seekers, and share your cosmic wisdom</p>
+        </div>
+      </section>
+
+      <!-- Yogi Dashboard Stats -->
+      <section class="yogi-stats-section">
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="total-clients">127</h3>
+              <p>Total Clients</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="upcoming-sessions">8</h3>
+              <p>Upcoming Sessions</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="average-rating">4.9</h3>
+              <p>Average Rating</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="monthly-earnings">$2,450</h3>
+              <p>This Month</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Yogi Main Features -->
+      <section class="yogi-features-section">
+        <div class="yogi-tabs-container">
+          <div class="tabs-list">
+            <button class="tab-button active" data-tab="yogi-appointments">Appointments</button>
+            <button class="tab-button" data-tab="yogi-clients">My Clients</button>
+            <button class="tab-button" data-tab="yogi-profile">Profile Settings</button>
+            <button class="tab-button" data-tab="yogi-earnings">Earnings</button>
+          </div>
+
+          <!-- Appointments Tab -->
+          <div id="yogi-appointments" class="tab-content active">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-calendar"></i> Your Appointments</h2>
+                <p>Manage your upcoming and past consultations</p>
+              </div>
+              <div class="appointments-container">
+                <div class="appointment-filters">
+                  <button class="filter-btn active" data-filter="upcoming">Upcoming</button>
+                  <button class="filter-btn" data-filter="today">Today</button>
+                  <button class="filter-btn" data-filter="past">Past</button>
+                </div>
+                <div class="appointments-list" id="appointments-list">
+                  <!-- Sample appointments -->
+                  <div class="appointment-item upcoming">
+                    <div class="appointment-time">
+                      <div class="date">Dec 15</div>
+                      <div class="time">2:00 PM</div>
+                    </div>
+                    <div class="appointment-details">
+                      <h4>Sarah Johnson</h4>
+                      <p>Career Guidance Session</p>
+                      <span class="appointment-type">Vedic Astrology</span>
+                    </div>
+                    <div class="appointment-actions">
+                      <button class="btn btn-primary">Join Session</button>
+                      <button class="btn btn-secondary">Reschedule</button>
+                    </div>
+                  </div>
+                  <div class="appointment-item upcoming">
+                    <div class="appointment-time">
+                      <div class="date">Dec 15</div>
+                      <div class="time">4:30 PM</div>
+                    </div>
+                    <div class="appointment-details">
+                      <h4>Michael Chen</h4>
+                      <p>Kundli Matching Consultation</p>
+                      <span class="appointment-type">Marriage Compatibility</span>
+                    </div>
+                    <div class="appointment-actions">
+                      <button class="btn btn-primary">Join Session</button>
+                      <button class="btn btn-secondary">Reschedule</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clients Tab -->
+          <div id="yogi-clients" class="tab-content">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-users"></i> My Clients</h2>
+                <p>View and manage your client relationships</p>
+              </div>
+              <div class="clients-container">
+                <div class="client-search">
+                  <input type="text" placeholder="Search clients..." class="search-input">
+                  <button class="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="clients-grid">
+                  <div class="client-card">
+                    <div class="client-avatar">
+                      <i class="fas fa-user"></i>
+                    </div>
+                    <div class="client-info">
+                      <h4>Sarah Johnson</h4>
+                      <p>Regular client since Jan 2024</p>
+                      <div class="client-stats">
+                        <span>12 sessions</span>
+                        <span>⭐ 5.0 rating</span>
+                      </div>
+                    </div>
+                    <div class="client-actions">
+                      <button class="btn btn-sm">View History</button>
+                      <button class="btn btn-sm">Schedule</button>
+                    </div>
+                  </div>
+                  <div class="client-card">
+                    <div class="client-avatar">
+                      <i class="fas fa-user"></i>
+                    </div>
+                    <div class="client-info">
+                      <h4>Michael Chen</h4>
+                      <p>New client since Dec 2024</p>
+                      <div class="client-stats">
+                        <span>3 sessions</span>
+                        <span>⭐ 4.8 rating</span>
+                      </div>
+                    </div>
+                    <div class="client-actions">
+                      <button class="btn btn-sm">View History</button>
+                      <button class="btn btn-sm">Schedule</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Settings Tab -->
+          <div id="yogi-profile" class="tab-content">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-user-edit"></i> Profile Settings</h2>
+                <p>Update your professional profile and preferences</p>
+              </div>
+              <form id="yogi-profile-form" class="yogi-profile-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label>Display Name</label>
+                    <input type="text" name="displayName" placeholder="Your professional name">
+                  </div>
+                  <div class="form-group">
+                    <label>Specialty</label>
+                    <select name="specialty">
+                                            <option value="vedic-astrology">Vedic Astrology</option>
+                                            <option value="kundli-matching">Kundli Matching</option>
+                                            <option value="career-guidance">Career Guidance</option>
+                                            <option value="relationship-counseling">Relationship Counseling</option>
+                                        </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Hourly Rate ($)</label>
+                    <input type="number" name="rate" placeholder="Per hour rate" min="10" max="500">
+                  </div>
+                  <div class="form-group">
+                    <label>Languages</label>
+                    <input type="text" name="languages" placeholder="English, Hindi, Sanskrit">
+                  </div>
+                </div>
+                <div class="form-group full-width">
+                  <label>Professional Bio</label>
+                  <textarea name="bio" rows="4" placeholder="Describe your expertise and approach..."></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <label>Availability</label>
+                  <div class="availability-grid">
+                    <div class="availability-day">
+                      <label><input type="checkbox" checked> Monday</label>
+                      <input type="time" value="09:00"> - <input type="time" value="17:00">
+                    </div>
+                    <div class="availability-day">
+                      <label><input type="checkbox" checked> Tuesday</label>
+                      <input type="time" value="09:00"> - <input type="time" value="17:00">
+                    </div>
+                    <div class="availability-day">
+                      <label><input type="checkbox" checked> Wednesday</label>
+                      <input type="time" value="09:00"> - <input type="time" value="17:00">
+                    </div>
+                    <div class="availability-day">
+                      <label><input type="checkbox" checked> Thursday</label>
+                      <input type="time" value="09:00"> - <input type="time" value="17:00">
+                    </div>
+                    <div class="availability-day">
+                      <label><input type="checkbox" checked> Friday</label>
+                      <input type="time" value="09:00"> - <input type="time" value="17:00">
+                    </div>
+                    <div class="availability-day">
+                      <label><input type="checkbox"> Saturday</label>
+                      <input type="time" value="10:00"> - <input type="time" value="15:00">
+                    </div>
+                    <div class="availability-day">
+                      <label><input type="checkbox"> Sunday</label>
+                      <input type="time" value="10:00"> - <input type="time" value="15:00">
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="cosmic-button full-width">Update Profile</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Earnings Tab -->
+          <div id="yogi-earnings" class="tab-content">
+            <div class="feature-card">
+              <div class="card-header">
+                <h2><i class="fas fa-chart-line"></i> Earnings Overview</h2>
+                <p>Track your income and financial performance</p>
+              </div>
+              <div class="earnings-container">
+                <div class="earnings-summary">
+                  <div class="earnings-card">
+                    <h4>This Week</h4>
+                    <div class="amount">$685</div>
+                    <div class="change positive">+12%</div>
+                  </div>
+                  <div class="earnings-card">
+                    <h4>This Month</h4>
+                    <div class="amount">$2,450</div>
+                    <div class="change positive">+8%</div>
+                  </div>
+                  <div class="earnings-card">
+                    <h4>Total Earned</h4>
+                    <div class="amount">$18,320</div>
+                    <div class="change positive">+15%</div>
+                  </div>
+                </div>
+                <div class="recent-transactions">
+                  <h3>Recent Transactions</h3>
+                  <div class="transaction-list">
+                    <div class="transaction-item">
+                      <div class="transaction-info">
+                        <h5>Career Consultation - Sarah J.</h5>
+                        <p>Dec 14, 2024</p>
+                      </div>
+                      <div class="transaction-amount">+$75</div>
+                    </div>
+                    <div class="transaction-item">
+                      <div class="transaction-info">
+                        <h5>Kundli Matching - Michael C.</h5>
+                        <p>Dec 13, 2024</p>
+                      </div>
+                      <div class="transaction-amount">+$120</div>
+                    </div>
+                    <div class="transaction-item">
+                      <div class="transaction-info">
+                        <h5>General Reading - Priya S.</h5>
+                        <p>Dec 12, 2024</p>
+                      </div>
+                      <div class="transaction-amount">+$60</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Yogi Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <p>© 2024 Yogis. All rights reserved. | Empowering cosmic guides to share their wisdom.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- AI Kundli Chatbot Page -->
+    <div id="ai-kundli-content" class="page-content">
+      <div class="chatbot-container">
+        <div class="chatbot-header">
+          <div class="chatbot-title">
+            <div class="chatbot-avatar">
+              <i class="fas fa-brain"></i>
+              <div class="ai-pulse"></div>
+            </div>
+            <div class="chatbot-info">
+              <h2>AI Kundli Assistant</h2>
+              <p class="chatbot-status">
+                <span class="status-dot"></span>
+                Online - Ask me about your kundli
+              </p>
+            </div>
+          </div>
+          <button class="chatbot-back" onclick="showDashboard()">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+        </div>
+
+        <div class="chatbot-messages" id="chatbot-messages">
+          <div class="message ai-message">
+            <div class="message-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+              <p>🌟 Welcome to AI Kundli Assistant! I'm here to help you understand your kundli and answer any
+                astrological questions you may have.</p>
+              <p>You can ask me about:</p>
+              <ul>
+                <li>✨ Planetary positions and their meanings</li>
+                <li>🏠 House significances in your kundli</li>
+                <li>💫 Dasha periods and their effects</li>
+                <li>💎 Gemstone recommendations</li>
+                <li>🔄 Remedies for planetary influences</li>
+              </ul>
+              <p>How can I assist you with your cosmic journey today?</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-questions">
+          <div class="quick-questions-title">Quick Questions:</div>
+          <div class="quick-questions-grid">
+            <button class="quick-question-btn" onclick="sendQuickQuestion('What does my sun sign mean?')">
+                            ☀️ Sun Sign Meaning
+                        </button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('Tell me about my moon sign')">
+                            🌙 Moon Sign Analysis
+                        </button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('What are good gemstones for me?')">
+                            💎 Gemstone Advice
+                        </button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('How to improve my career prospects?')">
+                            💼 Career Guidance
+                        </button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('What remedies can help me?')">
+                            🔮 Remedies
+                        </button>
+            <button class="quick-question-btn" onclick="sendQuickQuestion('Tell me about my marriage prospects')">
+                            💕 Marriage Analysis
+                        </button>
+          </div>
+        </div>
+
+        <div class="chatbot-input-container">
+          <form id="chatbot-form" class="chatbot-input-form">
+            <div class="input-wrapper">
+              <input
+                                type="text"
+                                id="chatbot-input"
+                                placeholder="Ask me anything about your kundli..."
+                                autocomplete="off"
+                                maxlength="500"
+                            >
+              <button type="submit" class="send-button" id="send-button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+            </div>
+          </form>
+          <div class="chatbot-footer">
+            <small>💫 Powered by ancient wisdom and modern AI technology</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Placeholder Pages -->
+
+    <div id="horoscope-content" class="page-content placeholder-page">
+      <div class="placeholder-container">
+        <div class="placeholder-card">
+          <div class="placeholder-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h2>Daily Horoscope</h2>
+          <p>Discover what the stars have in store for you with personalized daily predictions</p>
+          <div class="placeholder-message">
+            <i class="fas fa-star"></i>
+            <p>This cosmic feature is being prepared for you. Continue your journey by asking for this page to be
+              implemented!</p>
+          </div>
+          <button class="cosmic-button" onclick="showDashboard()">
+                        <i class="fas fa-arrow-left"></i>
+                        Return to Dashboard
+                    </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panchang-content" class="page-content placeholder-page">
+      <div class="placeholder-container">
+        <div class="placeholder-card">
+          <div class="placeholder-icon">
+            <i class="fas fa-calendar"></i>
+          </div>
+          <h2>Panchang</h2>
+          <p>Access detailed Hindu calendar with auspicious timings and planetary positions</p>
+          <div class="placeholder-message">
+            <i class="fas fa-star"></i>
+            <p>This cosmic feature is being prepared for you. Continue your journey by asking for this page to be
+              implemented!</p>
+          </div>
+          <button class="cosmic-button" onclick="showDashboard()">
+                        <i class="fas fa-arrow-left"></i>
+                        Return to Dashboard
+                    </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="chat-content" class="page-content placeholder-page">
+      <div class="placeholder-container">
+        <div class="placeholder-card">
+          <div class="placeholder-icon">
+            <i class="fas fa-comment"></i>
+          </div>
+          <h2>Chat with Yogi</h2>
+          <p>Connect instantly with our expert yogis for personalized guidance and answers</p>
+          <div class="placeholder-message">
+            <i class="fas fa-star"></i>
+            <p>This cosmic feature is being prepared for you. Continue your journey by asking for this page to be
+              implemented!</p>
+          </div>
+          <button class="cosmic-button" onclick="showDashboard()">
+                        <i class="fas fa-arrow-left"></i>
+                        Return to Dashboard
+                    </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Developers Page -->
+    <div id="developers-content" class="page-content">
+      <div class="developers-container">
+        <div class="developers-header">
+          <button class="back-button" onclick="showDashboard()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Dashboard
+                    </button>
+          <div class="developers-title">
+            <h1>Meet the Developers</h1>
+            <p>The brilliant minds behind Yogis - Your Cosmic Journey</p>
+          </div>
+        </div>
+
+        <div class="developers-content-section">
+          <div class="developers-grid">
+            <!-- Developer 1 - Utsav Kumar -->
+            <div class="developer-card">
+              <div class="developer-image-container">
+                <div class="developer-image" id="dev1-image">
+                  <i class="fas fa-user"></i>
+                  <input type="file" id="dev1-upload" accept="image/*" style="display: none;" onchange="handleImageUpload(event, 'dev1-image')">
+                </div>
+                <button class="image-upload-btn" onclick="document.getElementById('dev1-upload').click()">
+                                    <i class="fas fa-camera"></i>
+                                    Add Photo
+                                </button>
+              </div>
+              <div class="developer-info">
+                <h2>Utsav Kumar</h2>
+                <p class="developer-role">Full Stack Developer</p>
+                <p class="developer-education">Technocrats Institute of Technology Excellence</p>
+                <div class="developer-skills">
+                  <span class="skill-tag">FrontEnd</span>
+                  <span class="skill-tag">JavaScript</span>
+                  <span class="skill-tag">JAVA</span>
+                 
+                </div>
+                <div class="developer-description">
+                  <p>Passionate about creating innovative digital solutions that bridge technology and spirituality.
+                    Expert in building responsive web applications with modern frameworks and intuitive user
+                    experiences.</p>
+                </div>
+                <div class="developer-contact">
+                  <button class="contact-btn">
+                                        <i class="fas fa-envelope"></i>
+                                        Contact
+                                    </button>
+                  <button class="contact-btn">
+                                        <i class="fab fa-linkedin"></i>
+                                        LinkedIn
+                                    </button>
+                  <button class="contact-btn">
+                                        <i class="fab fa-github"></i>
+                                        GitHub
+                                    </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Developer 2 - Rishi Raj -->
+            <div class="developer-card">
+              <div class="developer-image-container">
+                <div class="developer-image" id="dev2-image">
+                  <i class="fas fa-user"></i>
+                  <input type="file" id="dev2-upload" accept="image/*" style="display: none;" onchange="handleImageUpload(event, 'dev2-image')">
+                </div>
+                <button class="image-upload-btn" onclick="document.getElementById('dev2-upload').click()">
+                                    <i class="fas fa-camera"></i>
+                                    Add Photo
+                                </button>
+              </div>
+              <div class="developer-info">
+                <h2>Rishi Raj</h2>
+                <p class="developer-role">Backend Developer & System Architect</p>
+                <p class="developer-education">Technocrats Institute of Technology Excellence</p>
+                <div class="developer-skills">
+                  <span class="skill-tag">JAVA</span>
+                  <span class="skill-tag">Database Design</span>
+                  <span class="skill-tag">API Development</span>
+                  
+                </div>
+                <div class="developer-description">
+                  <p>Specialized in building robust backend systems and scalable architectures. Dedicated to creating
+                    efficient and secure solutions that power seamless user experiences in the digital realm.</p>
+                </div>
+                <div class="developer-contact">
+                  <button class="contact-btn">
+                                        <i class="fas fa-envelope"></i>
+                                        Contact
+                                    </button>
+                  <button class="contact-btn">
+                                        <i class="fab fa-linkedin"></i>
+                                        LinkedIn
+                                    </button>
+                  <button class="contact-btn">
+                                        <i class="fab fa-github"></i>
+                                        GitHub
+                                    </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Institution Section -->
+          <div class="institution-section">
+            <div class="institution-card">
+              <div class="institution-header">
+                <div class="institution-logo">
+                  <i class="fas fa-university"></i>
+                </div>
+                <div class="institution-info">
+                  <h3>Technocrats Institute of Technology Excellence</h3>
+                  <p>Nurturing Future Tech Leaders</p>
+                </div>
+              </div>
+              <div class="institution-content">
+                <p>Our alma mater, Technocrats Institute of Technology Excellence, has been instrumental in shaping our
+                  technical expertise and innovative thinking. The institute's commitment to excellence in technology
+                  education has empowered us to create cutting-edge solutions like Yogis.</p>
+                <div class="institution-highlights">
+                  <div class="highlight-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>Excellence in Technology Education</span>
+                  </div>
+                  <div class="highlight-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Innovation and Research Focus</span>
+                  </div>
+                  <div class="highlight-item">
+                    <i class="fas fa-rocket"></i>
+                    <span>Industry-Ready Graduates</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project Info Section -->
+          <div class="project-info-section">
+            <div class="project-card">
+              <h3>About This Project</h3>
+              <p>Yogis is a comprehensive astrology platform that combines ancient Vedic wisdom with modern technology.
+                Our goal is to make astrological guidance accessible to everyone through intuitive design and
+                intelligent features.</p>
+              <div class="project-features">
+                <div class="feature-item">
+                  <i class="fas fa-star"></i>
+                  <span>AI-Powered Kundli Analysis</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-heart"></i>
+                  <span>Compatibility Matching</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-user-circle"></i>
+                  <span>Role-Based Dashboards</span>
+                </div>
+                <div class="feature-item">
+                  <i class="fas fa-comments"></i>
+                  <span>Interactive Chatbot</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="developers-footer">
+          <p>Built with ❤️ by passionate developers committed to bridging technology and spirituality</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
